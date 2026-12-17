@@ -381,5 +381,33 @@ $("#shareMore").onclick=()=>{
 buildTabs(); buildPanel(); refreshGift();
 if(!$("#appView").classList.contains("hide"))loadBanner();
 </script>
+  <div id="adPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;align-items:center;justify-content:center;">
+  <div style="position:relative;background:#fff;padding:12px;border-radius:12px;max-width:92%;">
+    <button id="adClose" disabled onclick="closeAd()" style="position:absolute;top:-14px;right:-14px;width:32px;height:32px;border-radius:50%;border:none;background:#d62828;color:#fff;font-size:16px;">5</button>
+    <!-- PASTE YOUR ADSTERRA 300x250 AD CODE HERE -->
+  </div>
+</div>
+
+<script>
+let adShown = false;
+function showAd(){
+  if(adShown) return;
+  adShown = true;
+  const p = document.getElementById('adPopup');
+  const b = document.getElementById('adClose');
+  p.style.display = 'flex';
+  let s = 5; b.disabled = true; b.textContent = s;
+  const t = setInterval(()=>{
+    s--;
+    if(s<=0){ clearInterval(t); b.disabled=false; b.textContent='✕'; }
+    else b.textContent = s;
+  },1000);
+}
+function closeAd(){
+  document.getElementById('adPopup').style.display='none';
+  setTimeout(()=>{ adShown=false; }, 90000); // can show again after 90s
+}
+setTimeout(showAd, 15000); // first popup after 15 seconds
+</script>
 </body>
 </html>
